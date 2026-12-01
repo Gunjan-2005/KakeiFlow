@@ -77,6 +77,6 @@ Never hardcode URLs in templates — always use url_for()
 Never put DB logic in route functions — it belongs in database/db.py
 Never install new packages mid-feature without flagging it — keep requirements.txt in sync
 Never use JS frameworks — the frontend is intentionally vanilla
-database/db.py is currently empty — do not assume helpers exist until the step that implements them
+database/db.py provides get_db(), init_db() and seed_db() (Step 1) — do not assume other helpers exist until the step that implements them; callers of get_db() must close the connection
 FK enforcement is manual — SQLite foreign keys are off by default; get_db() must run PRAGMA foreign_keys = ON on every connection
-The app runs on port 5001, not the Flask default 5000 — don't change this
+The app runs on port 5001, not the Flask default 5000 — don't change this       
